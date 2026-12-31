@@ -60,9 +60,9 @@ released apps, the objects as a shelf, no cards. One animation (the dots pop in 
 page), off under Reduce Motion. Policy, terms and support text is unchanged (compared by script).
 
 Seen: home light at 375, 820, 1280 and 1720 px and the top of it dark at 1280; Lovegud light at
-375 and 1280; Rungud and Gymgud light at 1280; Eatgud dark at 1280; Talkgud terms dark at 375;
-Rungud support light at 1280. All in Chromium. Not looked at: Safari, a real iPhone, the Talkgud,
-Minglegud and Bolgud landing pages, VoiceOver, large text.
+375 and 1280; Talkgud, Rungud, Minglegud, Gymgud and Bolgud light at 1280; Eatgud dark at 1280; Talkgud terms dark at 375;
+Rungud support light at 1280. All in Chromium. Not looked at: Safari, a real iPhone, VoiceOver,
+large text.
 
 Policies were checked by reading each app's code on 2026-10-25, not by running it.
 
