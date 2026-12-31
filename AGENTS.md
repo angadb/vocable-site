@@ -51,9 +51,9 @@ Policies were checked by reading each app's code on 2026-10-25, not by running i
 browser on 2026-12-31: home, Lovegud and Rungud landing pages, light mode, one width. Not
 looked at: dark mode, the support pages.
 
-Known gap: Lovegud 1.1.0 (3 December) stores how long each logged period lasted and a next
-date the user sets, and puts the lengths in the backup file. `content/cyclesync-privacy.html`
-mentions neither.
+Lovegud's privacy page was checked again against the 1.1.0 code on 2026-12-31. It says the
+app's "What Lovegud keeps" page does not yet list how long each logged one lasted or a next
+date the user set. When a Lovegud update shows them there, remove that sentence.
 
 Open decisions for the owner:
 - Contact address: all seven apps still use `GudApps@icloud.com`.
