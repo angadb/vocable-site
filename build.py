@@ -43,8 +43,9 @@ APPS = {
         "kicker": "A daily cue for partners",
         "line": "One quiet cue a day for the partner of someone with a cycle.",
         "lede": "A discreet helper for partners. It tells you what to offer today, shows roughly where the month is going, and keeps a short playbook written from evidence.",
-        "status": "Coming soon",
-        "live": False,
+        "status": "On the App Store",
+        "live": True,
+        "store_id": "6820397715",
         "email": "GudApps@icloud.com",
         "lead": ("Today", "Comfort", "A warm drink and an early night are on offer. No questions asked."),
         "features": [
@@ -64,8 +65,9 @@ APPS = {
         "kicker": "Running, from Apple Health",
         "line": "A training plan built on the phone from the runs you already do.",
         "lede": "Rungud reads your runs from Apple Health, builds a plan from plain rules, and adjusts the weeks ahead to what you actually ran. No coach in the cloud.",
-        "status": "Coming soon",
-        "live": False,
+        "status": "On the App Store",
+        "live": True,
+        "store_id": "6826770212",
         "email": "GudApps@icloud.com",
         "lead": ("Today's run", "8 km easy", "Conversational pace. If you can't chat, you're racing."),
         "features": [

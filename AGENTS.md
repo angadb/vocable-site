@@ -25,12 +25,12 @@ first for the brand and how the owner works.
 ## Rules
 
 - Pushing to `main` publishes. Ask the owner before pushing.
-- Talkgud is in the App Store and its listing links to `privacy.html` and
+- Talkgud, Lovegud and Rungud are in the App Store. Talkgud's listing links to `privacy.html` and
   `terms.html` at the site root. Those two addresses must keep working;
   they redirect to `vocable/`.
 - Talkgud's legal text describes the shipped app. Do not change what it
-  says without the owner. The other policies describe unreleased
-  apps and must be checked against each app before its release.
+  says without the owner. The policies of
+  unreleased apps must be checked against each app before its release.
 - A policy may only claim what the app's code does. Check before
   writing "no network requests" or similar.
 - No em dashes. No emoji. Dry, kind voice; plain in policies.
@@ -40,26 +40,27 @@ first for the brand and how the owner works.
   (same for `vocable` and `met`).
 - A page's date (the first-line comment of its fragment) changes only when that page's text changes.
 
-## State (2026-10-25)
+## State (2026-12-31)
 
 Seven apps, three pages each (landing, privacy, support; Talkgud also terms), all built by
-`build.py`. New this session: Gymgud, Bolgud, Eatgud; Lovegud renamed; Lovegud, Rungud and
-Minglegud policies rewritten from their code. Talkgud's pages and the root `privacy.html`
-and `terms.html` redirects are unchanged. Local commits only, nothing pushed.
+`build.py`. Talkgud, Lovegud and Rungud are live and link to their App Store listings
+(`store_id` in `APPS`); the other four say "Coming soon". Lovegud and Rungud pages no longer
+say "has not been released yet".
 
-Policies were checked by reading the code of each app (Lovegud, Rungud, Minglegud, Gymgud,
-Bolgud, Eatgud) on 2026-10-25, not by running them. Gymgud policy follows a build that is
-"compiled and engine-tested only". Seen rendered in headless Chrome: home (narrow and wide),
-the Lovegud, Gymgud, Bolgud and Eatgud pages (narrow; Lovegud and Gymgud also wide), the
-Gymgud and Lovegud privacy pages. Not looked at: dark mode (written, not seen), the support
-pages and the Rungud, Minglegud, Talkgud pages after the change.
+Policies were checked by reading each app's code on 2026-10-25, not by running it. Seen in a
+browser on 2026-12-31: home, Lovegud and Rungud landing pages, light mode, one width. Not
+looked at: dark mode, the support pages.
+
+Known gap: Lovegud 1.1.0 (3 December) stores how long each logged period lasted and a next
+date the user sets, and puts the lengths in the backup file. `content/cyclesync-privacy.html`
+mentions neither.
 
 Open decisions for the owner:
 - Contact address: all seven apps still use `GudApps@icloud.com`.
-- Lovegud status pill stays "Coming soon" (is 1.0 live?). Lovegud's site colour is still cobalt
+- Lovegud's site colour is still cobalt
   while the app now uses ink chrome.
 - Where the site lives (custom domain or the `vocable-site` address).
-- Talkgud App Store link and icon (see earlier note: site shows the new book icon).
+- Talkgud icon (see earlier note: site shows the new book icon).
 - App issues found while reading code, not fixed here: Lovegud setup and Calendar say
   "period" in app text; Minglegud's counts screen and "Include my numbers" switch are
   DEBUG only while the feedback email includes the counts by default; Gymgud has no in-app
