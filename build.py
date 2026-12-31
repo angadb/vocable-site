@@ -163,12 +163,67 @@ APPS = {
 ORDER = ["vocable", "cyclesync", "rungud", "met", "gymgud", "bolgud", "eatgud"]
 
 
+# The icon objects off their tiles, on the 120 grid of make-icons.swift.
+# Colors come from site.css: --obj, --obj2 and --ground (whatever is behind).
+# Each viewBox is cut tight so the object can stand on an edge.
+def _dot(x, y, r=8):
+    return f'<circle class="pea" cx="{x}" cy="{y}" r="{r}"/>'
+
+
+OBJECTS = {
+    "vocable": ("26 19 68 71",
+        '<path fill="var(--obj)" d="M60 46C50 39 37 38 26 42V86C37 82 50 83 60 90Z"/>'
+        '<path fill="var(--obj2)" d="M60 46C70 39 83 38 94 42V86C83 82 70 83 60 90Z"/>' + _dot(60, 27)),
+    "cyclesync": ("22 30 70 68",
+        '<path fill="var(--obj)" d="M50.6 30.43A34 34 0 1 0 88.55 73.81A29 29 0 0 1 50.6 30.43Z"/>' + _dot(84, 40)),
+    "rungud": ("20 33 80 57",
+        '<rect fill="var(--obj)" x="20" y="36" width="80" height="54" rx="27"/>'
+        '<rect fill="var(--obj2)" x="31" y="47" width="58" height="32" rx="16"/>'
+        '<rect fill="var(--ground)" x="42" y="58" width="36" height="10" rx="5"/>' + _dot(80, 41)),
+    "met": ("24 26 72 72",
+        '<circle fill="var(--obj)" cx="60" cy="62" r="36"/>'
+        '<path fill="none" stroke="var(--ground)" stroke-width="5" stroke-linecap="round" d="M40 57Q47 51 54 57M43 73Q60 88 77 73"/>' + _dot(74, 55)),
+    "gymgud": ("14 28 94 64",
+        '<g fill="var(--obj)"><rect x="22" y="55" width="69" height="10" rx="5"/><rect x="14" y="40" width="9" height="40" rx="3"/>'
+        '<rect x="25" y="28" width="12" height="64" rx="4"/><rect x="74" y="28" width="12" height="64" rx="4"/>'
+        '<rect x="88" y="40" width="9" height="40" rx="3"/></g>' + _dot(100, 60)),
+    "bolgud": ("25.5 26.4 69 63.2",
+        '<path fill="var(--obj)" stroke="var(--obj)" stroke-width="3.2" stroke-linejoin="round" d="M54.1 88.0C64.0 88.0 69.9 82.1 70.0 75.3C70.0 70.2 65.9 66.3 60.7 65.9L61.0 67.1C67.7 66.4 72.0 60.7 72.0 52.7L72.0 46.9L63.2 46.9L63.2 52.2C63.2 58.0 60.7 61.2 55.2 61.2L42.4 61.2L42.4 59.4C42.4 53.5 42.7 46.7 44.6 42.1C46.2 38.1 49.3 35.4 54.0 35.4C59.5 35.4 63.2 38.9 63.2 45.4L72.1 45.4C72.1 35.9 65.5 28.0 54.2 28.0C45.2 28.0 39.3 33.0 36.3 39.7C33.9 45.0 33.6 51.9 33.6 58.4C33.6 65.7 34.0 72.1 36.4 77.2C39.2 83.5 44.7 88.0 54.1 88.0ZM42.8 67.9L53.3 67.9C59.1 67.9 61.3 70.7 61.3 74.1C61.2 78.1 58.5 80.7 53.7 80.7C49.2 80.7 46.0 78.1 44.4 74.5C43.4 72.6 43.1 70.5 42.8 67.9ZM27.5 50.5L77.5 50.5L77.5 43.6L27.5 43.6Z"/>' + _dot(85.2, 79, 9)),
+    "eatgud": ("20 22 80 80",
+        '<circle fill="var(--obj)" cx="60" cy="62" r="40"/><circle fill="var(--obj2)" cx="60" cy="62" r="27"/>' + _dot(66, 57, 9)),
+}
+
+# Real captures from each app's marketing/app-store folder, cut above the tab
+# bar. The first is the hero; the rest get a caption further down the page.
+SCREENS = {
+    "vocable": [("today", "Talkgud's Today screen: the word resilient, its meaning and a button to hear it"),
+                ("word", "A word card for resilient, with its meaning and an example", "Every word gets a card of its own."),
+                ("widgets", "Talkgud's widgets page, with a Lock Screen preview", "Or read it on the Lock Screen and skip the app.")],
+    "cyclesync": [("today", "Lovegud's Today screen: the cue Adventures and one thing to offer"),
+                  ("widgets", "Lovegud's widgets page, with a Lock Screen preview", "One word and a bar on the Lock Screen. Nothing a stranger could read.")],
+    "rungud": [("today", "Rungud's Today screen: a 5 km time trial and this week's distance"),
+               ("plan", "Rungud's Plan screen: week 3 of 10 and the shape of the plan", "The whole plan, and where you are in it."),
+               ("history", "Rungud's History screen: three months of distance and recent runs", "Every run Apple Health knows about.")],
+}
+
+
+def drawing(key):
+    box, shapes = OBJECTS[key]
+    _, _, w, h = box.split()
+    return f'<svg class="object" viewBox="{box}" width="{w}" height="{h}" aria-hidden="true">{shapes}</svg>'
+
+
+def screen(key, name, alt, up="", lazy=True):
+    return (f'<img class="screen" src="{up}assets/screens/{key}-{name}.jpg" alt="{escape(alt)}" '
+            f'width="598" height="1060"{" loading=\"lazy\"" if lazy else ""}>')
+
+
 def dotted(text):
     """A hero word or line ending in the brand dot as its full stop."""
     return f'{escape(text)}<span class="dot" aria-hidden="true">.</span>'
 
 
-def page(path, title, description, body, app=None, nav=()):
+def page(path, title, description, top, body, app=None, nav=()):
     depth = len(Path(path).parts) - 1
     up = "../" * depth
     icon = f"{up}assets/icons/{app}.png" if app else f"{up}assets/dot.svg"
@@ -196,20 +251,23 @@ def page(path, title, description, body, app=None, nav=()):
 <link rel="stylesheet" href="{up}assets/site.css">
 </head>
 <body{f' data-app="{app}"' if app else ''}>
-<div class="wrap">
-<nav class="nav" aria-label="Site">
+<header class="top">
+<nav class="nav wrap" aria-label="Site">
 <a class="mark" href="{up}index.html">Gud apps<span class="dot" aria-hidden="true">.</span></a>
-<div class="links">{links}</div>
+{f'<div class="links">{links}</div>' if links else ''}
 </nav>
+{top}
+</header>
 {body}
 <footer>
+<div class="wrap">
 <div>
 <div class="maker">{MAKER}<span class="dot" aria-hidden="true">.</span></div>
 <div class="family">Gud apps. &copy; {YEAR} {LEGAL_NAME}</div>
 </div>
 <div class="links">{footer_links(app, up)}</div>
-</footer>
 </div>
+</footer>
 </body>
 </html>
 """
@@ -224,11 +282,11 @@ def store_banner(app):
     return f'\n<meta name="apple-itunes-app" content="app-id={store_id}">' if store_id else ""
 
 
-def status_pill(info):
+def get_it(info):
+    """The App Store button, or a plain line for an app that is not out yet."""
     if info.get("store_id"):
-        return (f'<a class="status live" href="https://apps.apple.com/app/id{info["store_id"]}">'
-                f'Get it on the App Store</a>')
-    return f'<div class="status{" live" if info["live"] else ""}">{escape(info["status"])}</div>'
+        return f'<a class="button" href="https://apps.apple.com/app/id{info["store_id"]}">Get it on the App Store</a>'
+    return f'<span class="soon">{escape(info["status"])}</span>'
 
 
 def footer_links(app, up):
@@ -252,41 +310,68 @@ def app_nav(app, current):
     return [(label, href, href == current) for label, href in items]
 
 
+def shelf(keys, up="", short=False):
+    """The objects in a row, standing on whatever comes next on the page."""
+    items = ""
+    for key in keys:
+        line = f'<span class="short">{escape(SHORT[key])}</span>' if short else ""
+        items += (f'<li data-app="{key}"><a href="{up}{key}/index.html"><span class="label"><span class="name">{escape(APPS[key]["name"])}</span>'
+                  f'{line}</span>{drawing(key)}</a></li>\n')
+    return f'<ul class="shelf{" with-lines" if short else ""}">\n{items}</ul>'
+
+
 def home():
-    tiles = ""
+    bands = soon = ""
     for key in ORDER:
         info = APPS[key]
-        tiles += f"""<a class="app" data-app="{key}" href="{key}/index.html">
-<img src="assets/icons/{key}.png" alt="" width="72" height="72">
-<div>
-<div class="name">{dotted(info["name"])}</div>
-<div class="line">{escape(info["line"])}</div>
-<div class="where">{escape(info["status"])}</div>
+        if key in SCREENS:
+            name, alt = SCREENS[key][0][:2]
+            bands += f"""<section class="band" data-app="{key}">
+<div class="wrap">
+<div class="words">
+<h2 class="display">{dotted(info["name"])}</h2>
+<p class="line">{escape(info["line"])}</p>
+<p class="actions">{get_it(info)}<a href="{key}/index.html">More about {info["name"]}</a></p>
 </div>
+{screen(key, name, alt)}
+</div>
+</section>
+"""
+        else:
+            soon += f"""<a class="block" data-app="{key}" href="{key}/index.html">
+{drawing(key)}
+<span class="words">
+<strong class="display">{dotted(info["name"])}</strong>
+<span class="line">{escape(info["line"])}</span>
+</span>
 </a>
 """
-    body = f"""<main>
-<header class="hero">
-<div class="kicker">Seven small apps for iPhone</div>
+    top = f"""<div class="opening wrap">
 <h1 class="display">Apps that mind their own business<span class="dot" aria-hidden="true">.</span></h1>
-<p class="lede">Each one does a single job, keeps what you tell it on your phone, and then gets out of the way.</p>
-</header>
-<section aria-label="The apps">
-<div class="tiles">
-{tiles}</div>
-</section>
-<section>
-<h2 class="display">House rules</h2>
-<div class="tiles">
-<div class="tile"><h3>Your data stays yours</h3><p>No accounts and no servers of mine. What you put in an app stays on your phone, or in your own iCloud where an app offers sync; the only exceptions are a Talkgud word you look up, which is sent to the Free Dictionary API, and the web search Talkgud opens when you tap Search Web.</p></div>
-<div class="tile"><h3>No ads, no tracking</h3><p>None of the apps contain analytics, advertising or anything that follows you around.</p></div>
-<div class="tile"><h3>One look, done properly</h3><p>The apps follow your iPhone's text size, appearance and accessibility settings instead of inventing their own.</p></div>
-<div class="tile"><h3>Made by one person</h3><p>{MAKER} designs and builds all seven. No team, no investors, nobody to sell you to.</p></div>
+<p class="lede">Seven small apps for iPhone. Each one does a single job, keeps what you tell it on your phone, and then gets out of the way.</p>
 </div>
+<div class="wrap">
+{shelf(ORDER)}
+</div>"""
+    body = f"""<main>
+{bands}<section class="wrap coming">
+<h2 class="display">Coming soon</h2>
+<p>Four more, still being built.</p>
+</section>
+<div class="quilt">
+{soon}</div>
+<section class="wrap split">
+<h2 class="display">House rules</h2>
+<dl class="facts">
+<div><dt>Your data stays yours</dt><dd>No accounts and no servers of mine. What you put in an app stays on your phone, or in your own iCloud where an app offers sync; the only exceptions are a Talkgud word you look up, which is sent to the Free Dictionary API, and the web search Talkgud opens when you tap Search Web.</dd></div>
+<div><dt>No ads, no tracking</dt><dd>None of the apps contain analytics, advertising or anything that follows you around.</dd></div>
+<div><dt>One look, done properly</dt><dd>The apps follow your iPhone's text size, appearance and accessibility settings instead of inventing their own.</dd></div>
+<div><dt>Made by one person</dt><dd>{MAKER} designs and builds all seven. No team, no investors, nobody to sell you to.</dd></div>
+</dl>
 </section>
 </main>"""
     page("index.html", "Gud apps", "Seven small iPhone apps by Angad Bedi: Talkgud, Lovegud, Rungud, Minglegud, Gymgud, Bolgud and Eatgud. No accounts, no ads, no tracking.",
-         body, nav=[(APPS[k]["name"], f"{k}/index.html", False) for k in ORDER])
+         top, body)
 
 
 SHORT = {
@@ -307,56 +392,73 @@ def also_from(key):
     if pair:
         keys.remove(pair)
         keys.insert(0, pair)
-    items = "".join(
-        f'<li><a href="../{k}/index.html"><strong>{escape(APPS[k]["name"])}</strong></a>: {escape(SHORT[k])}</li>\n'
-        for k in keys)
-    return f'<section>\n<h2 class="display">Also from Gud apps</h2>\n<p>Made by the same person, with the same rules: no accounts, no ads, no tracking.</p>\n<ul>\n{items}</ul>\n</section>'
+    return f"""<section class="also">
+<div class="wrap">
+<h2 class="display">Also from Gud apps</h2>
+<p>Made by the same person, with the same rules: no accounts, no ads, no tracking.</p>
+{shelf(keys, "../", short=True)}
+</div>
+</section>"""
 
 
 def app_home(key):
     info = APPS[key]
-    kicker, big, small = info["lead"]
-    features = "".join(f'<div class="tile"><h3>{escape(t)}</h3><p>{escape(p)}</p></div>\n' for t, p in info["features"])
-    extra = ""
-    if info["extra"]:
-        extra = f'<section><h2 class="display">{escape(info["extra"][0])}</h2><p>{escape(info["extra"][1])}</p></section>'
-    body = f"""<main>
-<header class="hero">
-<img class="icon" src="../assets/icons/{key}.png" alt="{escape(info["name"])} app icon" width="96" height="96">
-<div class="kicker">{escape(info["kicker"])}</div>
-<h1 class="display">{dotted(info["name"])}</h1>
-<p class="lede">{escape(info["lede"])}</p>
-{status_pill(info)}
-<div class="lead" role="img" aria-label="How the app looks: {escape(kicker)}, {escape(big)}. {escape(small)}">
-<div class="kicker">{escape(kicker)}</div>
-<div class="big display">{dotted(big)}</div>
+    features = "".join(f'<div><dt>{escape(t)}</dt><dd>{escape(p)}</dd></div>\n' for t, p in info["features"])
+    shots = SCREENS.get(key)
+    if shots:
+        figure = screen(key, *shots[0], up="../", lazy=False)
+        sample = '<section class="shots">\n<div class="wrap">\n' + "".join(
+            f'<figure><figcaption class="display">{escape(caption)}</figcaption>{screen(key, name, alt, up="../")}</figure>\n'
+            for name, alt, caption in shots[1:]) + "</div>\n</section>"
+    else:
+        kicker, big, small = info["lead"]
+        figure = drawing(key)
+        sample = f"""<section class="sample">
+<div class="wrap">
+<p>{escape(kicker)}, for example</p>
+<p class="big display">{dotted(big)}</p>
 <p>{escape(small)}</p>
 </div>
-</header>
-<section>
+</section>"""
+    extra = ""
+    if info["extra"]:
+        extra = f'<section class="wrap split"><h2 class="display">{escape(info["extra"][0])}</h2><p>{escape(info["extra"][1])}</p></section>'
+    top = f"""<div class="opening wrap {"has-screen" if shots else "has-object"}">
+<div class="words">
+<h1 class="display">{dotted(info["name"])}</h1>
+<p class="kind">{escape(info["kicker"])}</p>
+<p class="lede">{escape(info["lede"])}</p>
+<p class="actions">{get_it(info)}</p>
+</div>
+{figure}
+</div>"""
+    body = f"""<main>
+<section class="wrap split">
 <h2 class="display">What it does</h2>
-<div class="tiles">
-{features}</div>
+<dl class="facts">
+{features}</dl>
 </section>
+{sample}
 {extra}
-<section>
+<section class="wrap split">
 <h2 class="display">Your data</h2>
 <p>{escape(info["data"])} The full version is in the <a href="privacy.html">privacy policy</a>.</p>
 </section>
 {also_from(key)}
 </main>"""
-    page(f"{key}/index.html", f'{info["name"]}: {info["kicker"]}', info["lede"], body, app=key, nav=app_nav(key, "index.html"))
+    page(f"{key}/index.html", f'{info["name"]}: {info["kicker"]}', info["lede"], top, body, app=key, nav=app_nav(key, "index.html"))
 
 
 def doc(key, file, heading, date_line, inner, description):
     info = APPS[key]
-    body = f"""<main class="doc">
-<div class="kicker">{escape(info["name"])}</div>
+    top = f"""<div class="wrap title">
 <h1 class="display">{escape(heading)}</h1>
 <p class="date">{escape(date_line)}</p>
+</div>"""
+    body = f"""<main class="wrap doc">
 {inner}
 </main>"""
-    page(f"{key}/{file}", f'{info["name"]}: {heading}', description, body, app=key, nav=app_nav(key, file))
+    page(f"{key}/{file}", f'{info["name"]}: {heading}', description, top, body, app=key, nav=app_nav(key, file))
 
 
 def fragment(name):
@@ -387,9 +489,9 @@ def redirect(path, target, label):
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-<div class="wrap"><main class="doc" style="padding-top:48px">
+<main class="wrap doc">
 <p>This page has moved: <a href="{target}">{label}</a>.</p>
-</main></div>
+</main>
 </body>
 </html>
 """)

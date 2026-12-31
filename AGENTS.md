@@ -19,6 +19,13 @@ first for the brand and how the owner works.
 - `assets/icons/` are the brand icons, drawn by
   `swift ~/design-guide/scripts/make-icons.swift <app> <dir>` and scaled
   to 360 px with `sips`.
+- The icon objects also exist as inline SVG without their tiles (`OBJECTS` in
+  `build.py`, same 120 grid as `make-icons.swift`; colors come from `site.css`).
+  If an icon changes, change both. They stand on the edge of the next band.
+- `assets/screens/` are real captures from each app's `marketing/app-store/`
+  (`SCREENS` in `build.py`), 598 px wide and cut to 1060 px, above the tab bar.
+  Keep the cut for Lovegud: the text behind its tab bar is not discreet.
+  An app with no entry in `SCREENS` shows its object and a sample line instead.
 - All links are relative, so the site works under any base path. Only
   the social-sharing tags use the absolute `BASE` in `build.py`.
 
@@ -47,15 +54,26 @@ Seven apps, three pages each (landing, privacy, support; Talkgud also terms), al
 (`store_id` in `APPS`); the other four say "Coming soon". Lovegud and Rungud pages no longer
 say "has not been released yet".
 
-Policies were checked by reading each app's code on 2026-10-25, not by running it. Seen in a
-browser on 2026-12-31: home, Lovegud and Rungud landing pages, light mode, one width. Not
-looked at: dark mode, the support pages.
+Redesigned on 2026-12-31 on the branch `redesign`, not merged or pushed: `main` is still the
+old card layout. Full-width bands in each app's fill color, real screenshots for the three
+released apps, the objects as a shelf, no cards. One animation (the dots pop in on the home
+page), off under Reduce Motion. Policy, terms and support text is unchanged (compared by script).
+
+Seen: home light at 375, 820, 1280 and 1720 px and the top of it dark at 1280; Lovegud light at
+375 and 1280; Rungud and Gymgud light at 1280; Eatgud dark at 1280; Talkgud terms dark at 375;
+Rungud support light at 1280. All in Chromium. Not looked at: Safari, a real iPhone, the Talkgud,
+Minglegud and Bolgud landing pages, VoiceOver, large text.
+
+Policies were checked by reading each app's code on 2026-10-25, not by running it.
 
 Lovegud's privacy page was checked again against the 1.1.0 code on 2026-12-31. It says the
 app's "What Lovegud keeps" page does not yet list how long each logged one lasted or a next
 date the user set. When a Lovegud update shows them there, remove that sentence.
 
 Open decisions for the owner:
+- Merge and publish `redesign`, or change it first.
+- Screenshots date from October. Lovegud's old calendar capture was left out because 1.1.0
+  redrew that screen; a fresh one could go in `SCREENS`.
 - Contact address: all seven apps still use `GudApps@icloud.com`.
 - Lovegud's site colour is still cobalt
   while the app now uses ink chrome.
