@@ -54,8 +54,7 @@ Seven apps, three pages each (landing, privacy, support; Talkgud also terms), al
 (`store_id` in `APPS`); the other four say "Coming soon". Lovegud and Rungud pages no longer
 say "has not been released yet".
 
-Redesigned on 2026-12-31 on the branch `redesign`, not merged or pushed: `main` is still the
-old card layout. Full-width bands in each app's fill color, real screenshots for the three
+Redesigned and published on 2026-12-31. Full-width bands in each app's fill color, real screenshots for the three
 released apps, the objects as a shelf, no cards. One animation (the dots pop in on the home
 page), off under Reduce Motion. Policy, terms and support text is unchanged (compared by script).
 
@@ -71,7 +70,6 @@ app's "What Lovegud keeps" page does not yet list how long each logged one laste
 date the user set. When a Lovegud update shows them there, remove that sentence.
 
 Open decisions for the owner:
-- Merge and publish `redesign`, or change it first.
 - Screenshots date from October. Lovegud's old calendar capture was left out because 1.1.0
   redrew that screen; a fresh one could go in `SCREENS`.
 - Contact address: all seven apps still use `GudApps@icloud.com`.
