@@ -56,7 +56,7 @@ APPS = {
             ("Discreet by design", "Lock it with Face ID. Widgets, notifications and Siri never show dates or counts."),
             ("Without opening it", "Widgets, a Lock Screen control and Shortcuts show the day's cue or log a new start."),
         ],
-        "data": "No account, no analytics and no network requests of its own. The dates and settings you enter stay on your phone. A backup is a file you export yourself and keep wherever you like.",
+        "data": "No account, no analytics and no server of mine. The dates and settings you enter stay on your phone. The app asks Apple's App Store about optional tips, and nothing you enter goes with that. A backup is a file you export yourself and keep wherever you like.",
         "extra": None,
         "has_terms": False,
     },
