@@ -155,6 +155,7 @@ body[data-app] .top, .band, .block {
 .coming h2, .split h2, .also h2 { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
 .coming p { color: var(--ink-soft); margin-top: 12px; }
 .quilt { display: grid; grid-template-columns: 1fr 1fr; }
+.block:only-child { grid-column: 1 / -1; min-height: 0; }
 .block {
   display: flex; flex-direction: column; justify-content: space-between; gap: 48px; text-decoration: none;
   padding: clamp(28px, 4.5vw, 56px) clamp(20px, 4.5vw, 56px); min-height: clamp(320px, 36vw, 480px);

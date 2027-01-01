@@ -162,6 +162,9 @@ APPS = {
     },
 }
 ORDER = ["vocable", "cyclesync", "rungud", "met", "gymgud", "bolgud", "eatgud"]
+# The apps the site shows: on sale or with Apple. The others keep their pages
+# (older versions of the live apps link to them) but nothing here lists them.
+LISTED = ["vocable", "cyclesync", "rungud", "gymgud"]
 
 
 # The icon objects off their tiles, on the 120 grid of make-icons.swift.
@@ -292,7 +295,7 @@ def get_it(info):
 
 def footer_links(app, up):
     if not app:
-        return "".join(f'<a href="{key}/index.html">{APPS[key]["name"]}</a>' for key in ORDER)
+        return "".join(f'<a href="{key}/index.html">{APPS[key]["name"]}</a>' for key in LISTED)
     info = APPS[app]
     links = [("Privacy", "privacy.html")]
     if info["has_terms"]:
@@ -323,7 +326,7 @@ def shelf(keys, up="", short=False):
 
 def home():
     bands = soon = ""
-    for key in ORDER:
+    for key in LISTED:
         info = APPS[key]
         if key in SCREENS:
             name, alt = SCREENS[key][0][:2]
@@ -349,15 +352,15 @@ def home():
 """
     top = f"""<div class="opening wrap">
 <h1 class="display">Apps that mind their own business<span class="dot" aria-hidden="true">.</span></h1>
-<p class="lede">Seven small apps for iPhone. Each one does a single job, keeps what you tell it on your phone, and then gets out of the way.</p>
+<p class="lede">Small apps for iPhone. Each one does a single job, keeps what you tell it on your phone, and then gets out of the way.</p>
 </div>
 <div class="wrap">
-{shelf(ORDER)}
+{shelf(LISTED)}
 </div>"""
     body = f"""<main>
 {bands}<section class="wrap coming">
 <h2 class="display">Coming soon</h2>
-<p>Four more, still being built.</p>
+<p>One more, on its way.</p>
 </section>
 <div class="quilt">
 {soon}</div>
@@ -367,11 +370,11 @@ def home():
 <div><dt>Your data stays yours</dt><dd>No accounts and no servers of mine. What you put in an app stays on your phone, or in your own iCloud where an app offers sync; the only exceptions are a Talkgud word you look up, which is sent to the Free Dictionary API, and the web search Talkgud opens when you tap Search Web.</dd></div>
 <div><dt>No ads, no tracking</dt><dd>None of the apps contain analytics, advertising or anything that follows you around.</dd></div>
 <div><dt>One look, done properly</dt><dd>The apps follow your iPhone's text size, appearance and accessibility settings instead of inventing their own.</dd></div>
-<div><dt>Made by one person</dt><dd>{MAKER} designs and builds all seven. No team, no investors, nobody to sell you to.</dd></div>
+<div><dt>Made by one person</dt><dd>{MAKER} designs and builds all of them. No team, no investors, nobody to sell you to.</dd></div>
 </dl>
 </section>
 </main>"""
-    page("index.html", "Gud apps", "Seven small iPhone apps by Angad Bedi: Talkgud, Lovegud, Rungud, Minglegud, Gymgud, Bolgud and Eatgud. No accounts, no ads, no tracking.",
+    page("index.html", "Gud apps", "Small iPhone apps by Angad Bedi: Talkgud, Lovegud, Rungud and Gymgud. No accounts, no ads, no tracking.",
          top, body)
 
 
@@ -388,7 +391,7 @@ SHORT = {
 
 def also_from(key):
     """Quiet list of the other Gud apps on an app page. Gymgud and Rungud lead with each other."""
-    keys = [k for k in ORDER if k != key]
+    keys = [k for k in LISTED if k != key]
     pair = {"gymgud": "rungud", "rungud": "gymgud"}.get(key)
     if pair:
         keys.remove(pair)

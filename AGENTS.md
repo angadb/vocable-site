@@ -47,7 +47,12 @@ first for the brand and how the owner works.
   (same for `vocable` and `met`).
 - A page's date (the first-line comment of its fragment) changes only when that page's text changes.
 
-## State (2026-12-31)
+## State (2027-01-01)
+
+The site lists only Talkgud, Lovegud, Rungud and Gymgud (`LISTED` in `build.py`): Apple rejected
+Minglegud, Bolgud and Eatgud, and Gymgud is in review. Their pages are still built because older
+versions of the live apps link to them. When Gymgud is approved, give it its `store_id` (6826770104)
+and `live`. Add an app to `LISTED` only when it is with Apple or on sale.
 
 Seven apps, three pages each (landing, privacy, support; Talkgud also terms), all built by
 `build.py`. Talkgud, Lovegud and Rungud are live and link to their App Store listings
