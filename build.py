@@ -76,7 +76,7 @@ APPS = {
             ("It adjusts to you", "Missed a run or ran long? The weeks ahead change to fit."),
             ("Your data, out", "Export your runs as CSV or JSON, or as a summary you can hand to whoever coaches you."),
         ],
-        "data": "No account and no network requests of its own. Health data is read on your phone and stays there. Nothing is used for advertising, and nothing is shared unless you export a file yourself.",
+        "data": "No account and no server of mine. The app asks Apple's App Store about the optional Coaching purchase. Health data is read on your phone and stays there. Nothing is used for advertising, and nothing is shared unless you export a file yourself.",
         "extra": None,
         "has_terms": False,
     },
