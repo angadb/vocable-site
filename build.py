@@ -34,7 +34,7 @@ APPS = {
             ("Works offline", "Every word the app ships with has its meaning built in."),
             ("Reminders you choose", "The word in the morning, at the time you pick. Everything else stays quiet unless you turn it on."),
         ],
-        "data": "No account, no ads, no tracking. Your words stay on your phone and in your own iCloud, where sync is on unless you turn it off in Settings. Meanings for the app's own words are built in. Looking up any other word asks the Free Dictionary API, which is sent that word and nothing else.",
+        "data": "No account, no ads, no tracking. Your words stay on your phone and in your own iCloud, where sync is on unless you turn it off in Settings. Meanings for the app's own words are built in. Looking up any other word asks the Free Dictionary API, which is sent that word and nothing else. Tips are handled by Apple's App Store.",
         "extra": ("Free, with a tip jar", "There is no subscription and nothing to unlock. An optional tip inside the app helps cover the developer account fee."),
         "has_terms": True,
     },
